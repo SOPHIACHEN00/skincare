@@ -1,4 +1,4 @@
-# 护肤品柜
+# Sophia的电子护肤品柜
 
 网页：https://sophiachen00.github.io/skincare/
 

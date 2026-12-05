@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 护肤品柜：把明文页面加密成 index.html，或者把 index.html 解回明文。
+// Sophia的电子护肤品柜：把明文页面加密成 index.html，或者把 index.html 解回明文。
 //   SKC_PW=密码 node tools/crypt.js unpack index.html src.html
 //   SKC_PW=密码 node tools/crypt.js pack src.html index.html
 // 不设 SKC_PW 而且 index.html 还不存在时，pack 会生成一个新密码并打印出来。
@@ -43,7 +43,7 @@ html.locked body>header,html.locked body>main,html.locked .toast{display:none}
 #lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:var(--bandInk)}
 #lock[hidden]{display:none}
 .lk{width:min(360px,100%);display:grid;gap:14px;text-align:center}
-.lk h1{margin:0 0 4px;font:700 34px/1.2 var(--serif)}
+.lk h1{margin:0 0 4px;font:700 clamp(24px,7.4vw,34px)/1.2 var(--serif);text-wrap:balance}
 .lk p{margin:0;color:var(--bandMute);font-size:15px}
 .lk input{font:inherit;font-size:18px;text-align:center;letter-spacing:.04em;min-height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;padding:8px 14px;width:100%}
 .lk input::placeholder{color:rgba(255,255,255,.62);letter-spacing:0}
@@ -54,7 +54,7 @@ html.locked body>header,html.locked body>main,html.locked .toast{display:none}
 
 const LOCK = `<!--skc:lock-->
 <div id="lock" hidden><form id="lockf" class="lk">
- <h1>护肤品柜</h1>
+ <h1>Sophia的电子护肤品柜</h1>
  <p>清单已加密。输入密码解锁，这台设备会记住。</p>
  <input id="lockpw" name="password" type="password" autocomplete="current-password" placeholder="密码" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="密码">
  <button class="btn" type="submit">解锁</button>
@@ -104,7 +104,7 @@ async function pack(src, out) {
   const loader = '<!--skc:loader--><script>\n' + LOADER.replace('__E__', () => E) + '\n</script><!--/skc:loader-->';
   html = html.replace(m[0], () => loader)
     .replace('<html lang="zh-CN">', '<html lang="zh-CN" class="locked">')
-    .replace('<title>护肤品柜</title>', () => '<title>护肤品柜</title>\n' + HEAD)
+    .replace(/<title>[^<]*<\/title>/, t => t + '\n' + HEAD)
     .replace('</style>', () => CSS + '\n</style>')
     .replace('<body>\n', () => '<body>\n' + LOCK + '\n');
   fs.writeFileSync(out, html);
